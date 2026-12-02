@@ -36,3 +36,18 @@ def find_most_frequent_kmers(sequence, k_len):
             winners.append(subsequence)
 
     return winners, highest
+
+def reverse_complement(sequence):
+    # 1. Use the same letter case as our pairing table.
+    sequence = sequence.upper()
+    complements = {"A": "T", "T": "A", "C": "G", "G": "C"}
+
+    # 2. Walk from the end and save each letter's partner.
+    opposite = []
+    for base in reversed(sequence):
+        if base not in complements:
+            raise ValueError("Use only A, C, G and T for this DNA sequence.")
+        opposite.append(complements[base])
+
+    # 3. Join the letters into one string.
+    return "".join(opposite)
